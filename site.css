@@ -13,8 +13,8 @@
 }
 :root {
   --ink: #131315;
-  --bar-height: 42px;
-  --header-height: clamp(82px, 6.8vw, 108px);
+  --bar-height: 38px;
+  --header-height: clamp(72px, 5.625vw, 88px);
   --accent: #df1821;
   --light-red: #ff353a;
   --muted: #525258;
@@ -89,6 +89,9 @@ a { color: inherit; text-decoration: none }
 .ig-link { height: 100%; font-weight: 600; position: relative; isolation: isolate; padding-left: 32px }
 .ig-link::before { content: ''; position: absolute; inset: 0 -50vw 0 0; background: var(--accent); transform: skewX(-20deg); z-index: -1 }
 .header-inner { height: var(--header-height); gap: 10px }
+@media (min-width: 1031px) {
+  .header .wrap { width: min(calc(96% - 2 * var(--gutter)), 1200px) }
+}
 .logo { display: block; width: clamp(128px, 9.9vw, 164px) }
 .logo img { width: 100%; height: auto }
 .header nav { margin-inline: auto; gap: clamp(24px, 2.45vw, 42px) }
@@ -221,9 +224,20 @@ h3 { font-weight: 680; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.24; l
 .market-copy h3 { max-width: 19em; text-wrap: balance }
 .market-copy p { margin-bottom: 2em }
 .market-copy .button { margin-top: auto }
-.process ol { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: 2.4vw; padding: 0 }
-.process li { border-top: 1px solid var(--rule); padding-top: 20px }
-.process li span { display: block; color: var(--accent); font-size: 34px; font-weight: 700; line-height: 1.15; margin-bottom: .6em }
+.process ol { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); padding: 0 }
+.process li { text-align: center }
+.process img {
+  width: 168px; height: 168px; object-fit: contain; margin: 0 auto 30px;
+  filter: drop-shadow(0 10px 8px #1313151a);
+}
+.step-copy { border-top: 1px solid var(--rule); padding-inline: 12px }
+.step-copy span {
+  display: block; width: fit-content; margin: -16px auto 14px; padding: 0 16px;
+  color: var(--accent); background: white; font-size: 26px; font-weight: 730;
+  letter-spacing: -.04em; line-height: 32px;
+}
+.step-copy h3 { font-size: clamp(20px, 1.52vw, 23px) }
+.step-copy p { margin: 12px auto 0; max-width: 34ch; font-size: 16px; text-wrap: pretty }
 .faq { max-width: 970px; margin-bottom: var(--space) }
 .faq details { border-bottom: 1px solid var(--rule) }
 .faq details:first-child { border-top: 1px solid var(--rule) }
@@ -285,12 +299,13 @@ dialog select { min-height: 48px }
   .header-inner { gap: 7px }
   .contact-link { font-size: 13px; padding-inline: 12px; min-height: 42px }
   .market-grid { grid-template-columns: 45% 51% }
-  .process ol { grid-template-columns: repeat(2, 1fr); gap: 40px }
+  .process ol { grid-template-columns: repeat(2, 1fr); row-gap: 36px }
+  .process img { width: 144px; height: 144px }
 }
 @media (max-width: 1030px) {
   .header .logo { margin-right: auto }
   .menu { display: grid; place-items: center; width: 42px; height: 44px; margin-right: -6px }
-  :root { --header-height: 75px }
+  :root { --header-height: 68px }
   .header nav {
     display: none; position: absolute; top: 100%; width: 100%; left: 0;
     background: white; border-bottom: 1px solid var(--rule); padding: 0 var(--gutter) 16px;
@@ -314,7 +329,7 @@ dialog select { min-height: 48px }
 @media (max-width: 760px) {
   :root { --space: 60px; --gutter: 5.1vw }
   .topbar { font-size: 12px }
-  :root { --bar-height: 36px; --header-height: 70px }
+  :root { --bar-height: 34px; --header-height: 62px }
   .phone { font-size: 12px; gap: 5px }
   .phone small { font-size: 10px }
   .ig-link { padding-left: 19px; gap: 6px }
@@ -356,10 +371,16 @@ dialog select { min-height: 48px }
   .market-tabs { gap: 8px; margin-bottom: 22px }
   .market-photo { aspect-ratio: 1.56; margin-bottom: 24px }
   .market-copy p { margin-bottom: 24px }
-  .process ol { grid-template-columns: 1fr; gap: 24px }
-  .process li { display: grid; grid-template-columns: 48px 1fr }
-  .process li span { grid-row: span 2; font-size: 24px }
-  .process p { margin-top: 8px }
+  .process ol { grid-template-columns: 1fr; gap: 20px }
+  .process li {
+    display: grid; grid-template-columns: 1fr auto; text-align: left;
+    column-gap: 10px; padding-top: 16px; border-top: 1px solid var(--rule);
+  }
+  .step-copy { display: contents }
+  .process img { grid-area: 1 / 2 / 3; width: 96px; height: 96px; margin: 0; align-self: center }
+  .step-copy span { margin: 0; padding: 0; font-size: 22px; align-self: end }
+  .step-copy h3 { font-size: clamp(19px, 5.2vw, 22px); align-self: start; text-wrap: balance }
+  .step-copy p { grid-column: 1 / -1; margin: 8px 0 0; max-width: none }
   .faq p { margin-right: 10px }
   .faq summary { font-size: 16px }
   .contacts { display: flex; padding: 46px 0 8px; flex-direction: column-reverse }
@@ -406,6 +427,10 @@ dialog select { min-height: 48px }
   .price { font-size: 12px }
   .price b { font-size: 22px }
   .footer-inner { font-size: 11px }
+}
+@media (max-width: 350px) {
+  .phone img { display: none }
+  .ig-link { width: 38px }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
