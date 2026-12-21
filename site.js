@@ -16,6 +16,7 @@ function setMenu(open) {
   menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню')
   menu.querySelector('img').src = open ? 'icons/close.svg' : 'icons/menu.svg'
   if (open) nav.querySelector('a').focus({ preventScroll: true })
+  scheduleSlide()
 }
 menu.addEventListener('click', () => setMenu(!header.classList.contains('open')))
 document.addEventListener('click', event => {
@@ -36,7 +37,6 @@ const hero = document.querySelector('.hero')
 const slides = [...hero.querySelectorAll('.hero-photo')]
 const content = hero.querySelectorAll('[data-slide]')
 const segments = hero.querySelectorAll('.track i')
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 let visible = false
 let active = 0
 let target = 0
@@ -44,14 +44,12 @@ let timer
 
 function scheduleSlide() {
   clearTimeout(timer)
-  if (!visible || document.hidden) return
-  timer = setTimeout(() => {
-    if (document.querySelector('dialog[open], .header.open')) {
-      scheduleSlide()
-    } else {
-      move(1)
-    }
-  }, 3000)
+  if (document.querySelector('dialog[open], .header.open')) {
+    // Отменяем и уже начатую смену фото, пока move() ждёт декодирования.
+    target = active
+    return
+  }
+  if (visible && !document.hidden) timer = setTimeout(() => move(1), 3000)
 }
 
 document.addEventListener('visibilitychange', scheduleSlide)
@@ -86,8 +84,9 @@ async function move(step) {
   const hidePrevious = () => {
     if (previous !== slides[active]) previous.hidden = true
   }
-  if (reducedMotion.matches || image.hidden) hidePrevious()
-  else setTimeout(hidePrevious, 620)
+  const reveal = image.getAnimations()[0]
+  if (reveal) reveal.finished.then(hidePrevious, hidePrevious)
+  else hidePrevious()
   hero.querySelector('.hero-copy').classList.add('changed')
   segments[active].classList.add('active')
   content.forEach(element => { element.inert = Number(element.dataset.slide) !== active })
@@ -122,10 +121,31 @@ function chooseRegion(region) {
 }
 markets.forEach(button => button.addEventListener('click', () => chooseRegion(button.dataset.market)))
 
+function openDialog(dialog) {
+  // Прерываем плавную прокрутку по якорю до блокировки страницы.
+  const top = window.scrollY
+  window.scrollTo({ top, behavior: 'instant' })
+  // Измеряем до блокировки. У скрытой или плавающей полосы ширина равна нулю.
+  const root = document.documentElement
+  const gap = Math.max(0, window.innerWidth - root.clientWidth)
+  root.style.setProperty('--modal-gutter', gap + 'px')
+  dialog.showModal()
+  scheduleSlide()
+  requestAnimationFrame(() => {
+    if (dialog.open && window.scrollY !== top) window.scrollTo({ top, behavior: 'instant' })
+  })
+}
+
 document.querySelectorAll('[data-detail]').forEach(button => {
-  button.addEventListener('click', () => document.getElementById('detail-' + button.dataset.detail).showModal())
+  button.addEventListener('click', () => openDialog(document.getElementById('detail-' + button.dataset.detail)))
 })
 document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.addEventListener('close', () => {
+    if (!document.querySelector('dialog[open]')) {
+      document.documentElement.style.removeProperty('--modal-gutter')
+      scheduleSlide()
+    }
+  })
   dialog.querySelector('.close').addEventListener('click', () => dialog.close())
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return
@@ -170,7 +190,7 @@ document.querySelectorAll('[data-request]').forEach(button => {
       updateMessageHint()
       statusText.textContent = ''
     }
-    request.showModal()
+    openDialog(request)
   })
 })
 thanks.querySelector('button').addEventListener('click', () => request.close())
