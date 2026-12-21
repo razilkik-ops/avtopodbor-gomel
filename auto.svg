@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 187 48" fill="#121216">
+  <title>AUTO</title>
+  <path fill="#e32027" d="M0 43 34 5h14l10 38H20l9-10h14l-4-16-23 26Z"/>
+  <g transform="translate(25 5) skewX(-11) scale(1.59)" fill-rule="evenodd">
+    <path d="M24 0h7v15q0 3 3 3h5q3 0 3-3V0h7v16q0 8-8 8h-9q-8 0-8-8Z"/>
+    <path d="M51 0h23v6h-8v18h-7V6h-8Z"/>
+    <path d="M84 0h9q8 0 8 8v8q0 8-8 8h-9q-8 0-8-8V8q0-8 8-8Zm2 6q-3 0-3 3v6q0 3 3 3h5q3 0 3-3V9q0-3-3-3Z"/>
+  </g>
+</svg>
