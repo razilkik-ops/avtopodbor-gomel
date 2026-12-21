@@ -89,16 +89,19 @@ a { color: inherit; text-decoration: none }
 .ig-link { height: 100%; font-weight: 600; position: relative; isolation: isolate; padding-left: 32px }
 .ig-link::before { content: ''; position: absolute; inset: 0 -50vw 0 0; background: var(--accent); transform: skewX(-20deg); z-index: -1 }
 .header-inner { height: var(--header-height); gap: 10px }
-.logo { display: block; width: clamp(128px, 9.9vw, 164px); margin-right: auto }
+.logo { display: block; width: clamp(128px, 9.9vw, 164px) }
 .logo img { width: 100%; height: auto }
-.header nav { gap: 9px }
-.header nav a,.contact-link {
+.header nav { margin-inline: auto; gap: clamp(24px, 2.45vw, 42px) }
+.header nav a {
+  display: flex; align-items: center; min-height: 46px;
+  font-size: clamp(14px, 1.1vw, 16px); font-weight: 610; letter-spacing: -.02em;
+  text-decoration: underline 2px transparent; text-underline-offset: .55em;
+  transition: color .2s, text-decoration-color .2s;
+}
+.header nav a:focus-visible { color: var(--accent); text-decoration-color: currentColor }
+.contact-link {
   min-height: 46px; font-size: 14px; font-weight: 620; padding-inline: clamp(12px,1.15vw,19px);
   letter-spacing: -.02em; border-radius: 7px;
-}
-.header nav a {
-  display: flex; align-items: center; background: #fafafa; border: 1px solid #e1e1e3;
-  transition: color .2s, border-color .2s;
 }
 .menu { display: none; filter: brightness(0) }
 
@@ -115,10 +118,11 @@ a { color: inherit; text-decoration: none }
 }
 .hero-inner {
   min-height: clamp(540px, 43.5vw, 845px);
-  display: grid;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   text-align: center;
-  padding: 60px 0 105px;
+  padding: 85px 0;
 }
 .city { font-size: clamp(20px, 2vw, 32px); text-transform: uppercase; font-weight: 450; letter-spacing: .035em }
 h1,h2 { text-transform: uppercase; line-height: 1.1; font-weight: 730; letter-spacing: -.04em }
@@ -140,13 +144,11 @@ h1 em { font-style: normal; color: var(--light-red) }
 .controls .circle { position: absolute; top: 50%; transform: translateY(-50%); width: clamp(44px, 3.65vw, 62px); border-color: #ffffff66 }
 .controls .circle:first-child { left: 4vw }
 .controls .circle:nth-child(2) { right: 4vw }
-.progress { gap: 13px; font-size: 14px; font-weight: 550; color: #ddd; font-variant-numeric: tabular-nums }
-.progress,.playback { position: absolute; bottom: 28px; height: 44px }
+.progress { position: absolute; bottom: 28px; height: 44px; gap: 13px; font-size: 14px; font-weight: 550; color: #ddd; font-variant-numeric: tabular-nums }
 .number { color: white }
 .track { width: 130px; height: 3px; display: flex; background: #ffffff66 }
 .track i { flex: 1 }
 .track .active { background: var(--light-red) }
-.playback { margin-left: 252px; width: 44px; display: grid; place-items: center }
 
 .block { padding-top: var(--space); scroll-margin-top: -22px }
 .services { padding-top: clamp(48px,4.4vw,76px); scroll-margin-top: 0 }
@@ -240,7 +242,6 @@ details[open] summary img { transform: rotate(45deg) }
 .contacts h2 span { display: block; color: var(--light-red) }
 .contacts p { color: #eee; margin: 1.4em 0 1.8em; max-width: min(42vw, 27em) }
 .footer-inner { justify-content: space-between; gap: 16px; padding-block: 36px; font-size: 14px; color: var(--muted) }
-.footer-inner .logo { margin-right: 0 }
 .footer-inner span { gap: 8px }
 .footer-inner .circle,.close { border-color: #ddd; background: #f9f9f9 }
 .footer-inner .circle img { transform: rotate(180deg); filter: brightness(0) }
@@ -271,7 +272,8 @@ dialog select { min-height: 48px }
 .status { color: #b21017; font-size: 14px; font-weight: 550 }
 .status:not(:empty),.thanks button { margin-top: 16px }
 @media (hover: hover) {
-  .header nav a:hover,.market-tabs button:hover,summary:hover { color: var(--accent); border-color: var(--accent) }
+  .header nav a:hover { color: var(--accent); text-decoration-color: currentColor }
+  .market-tabs button:hover,summary:hover { color: var(--accent); border-color: var(--accent) }
   .ig-link:hover::before,.primary:hover { background: #bc101a }
   .secondary:hover,.controls .circle:hover { background: #ffffff20; border-color: white }
   .card:hover { border-color: #cacacf; box-shadow: 0 12px 32px #0000000e }
@@ -280,12 +282,13 @@ dialog select { min-height: 48px }
 }
 @media (max-width: 1210px) {
   :root { --gutter: 4vw }
-  .header-inner,.header nav { gap: 7px }
-  .header nav a,.contact-link { font-size: 13px; padding-inline: 12px; min-height: 42px }
+  .header-inner { gap: 7px }
+  .contact-link { font-size: 13px; padding-inline: 12px; min-height: 42px }
   .market-grid { grid-template-columns: 45% 51% }
   .process ol { grid-template-columns: repeat(2, 1fr); gap: 40px }
 }
 @media (max-width: 1030px) {
+  .header .logo { margin-right: auto }
   .menu { display: grid; place-items: center; width: 42px; height: 44px; margin-right: -6px }
   :root { --header-height: 75px }
   .header nav {
@@ -294,7 +297,7 @@ dialog select { min-height: 48px }
     box-shadow: 0 25px 35px #0004;
   }
   .header.open nav { display: grid; gap: 0 }
-  .header nav a { font-size: 16px; padding: 12px 0; border: 0; border-top: 1px solid var(--rule); background: white; border-radius: 0 }
+  .header nav a { font-size: 16px; padding: 12px 0; border-top: 1px solid var(--rule) }
   .controls .circle:first-child { left: 2vw }
   .controls .circle:nth-child(2) { right: 2vw }
   h1 { font-size: 5.2vw }
@@ -317,7 +320,6 @@ dialog select { min-height: 48px }
   .ig-link { padding-left: 19px; gap: 6px }
   .ig-link img { width: 17px }
   .location { gap: 5px }
-  .playback { display: none }
   .logo { width: clamp(105px, 28vw, 136px) }
   .contact-link { font-size: 12px; min-height: 38px; padding-inline: 11px }
   .contact-link img { display: none }
@@ -330,7 +332,7 @@ dialog select { min-height: 48px }
   .hero-actions .button { min-height: 50px; font-size: 15px; padding: 0 1em; gap: .75em }
   .hero-art::after { background: linear-gradient(180deg, #07070a45, #07070ad1 45%, #07070a68 78%, #050507a8) }
   .hero-foot { position: absolute; bottom: 25px; left: 0; width: 100% }
-  .controls .circle,.progress,.playback { position: static; transform: none }
+  .controls .circle,.progress { position: static; transform: none }
   .controls .circle { width: 44px }
   .controls { gap: 8px }
   .controls .circle:nth-child(2) { order: 4 }

@@ -36,10 +36,7 @@ const hero = document.querySelector('.hero')
 const slides = [...hero.querySelectorAll('.hero-photo')]
 const content = hero.querySelectorAll('[data-slide]')
 const segments = hero.querySelectorAll('.track i')
-const play = hero.querySelector('.playback')
-const mobile = matchMedia('(max-width: 760px)')
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-let paused = false
 let visible = false
 let active = 0
 let target = 0
@@ -47,7 +44,7 @@ let timer
 
 function scheduleSlide() {
   clearTimeout(timer)
-  if ((paused && !mobile.matches) || !visible || document.hidden) return
+  if (!visible || document.hidden) return
   timer = setTimeout(() => {
     if (document.querySelector('dialog[open], .header.open')) {
       scheduleSlide()
@@ -57,21 +54,11 @@ function scheduleSlide() {
   }, 3000)
 }
 
-function setPlayback(stopped) {
-  paused = stopped
-  play.setAttribute('aria-label', paused ? 'Включить смену услуг' : 'Приостановить смену услуг')
-  play.querySelector('img').src = paused ? 'icons/play.svg' : 'icons/pause.svg'
-  hero.querySelector('h1').setAttribute('aria-live', paused ? 'polite' : 'off')
-  scheduleSlide()
-}
-play.addEventListener('click', () => setPlayback(!paused))
-mobile.addEventListener('change', () => setPlayback(false))
 document.addEventListener('visibilitychange', scheduleSlide)
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting && entry.intersectionRatio >= .25
   scheduleSlide()
 }, {threshold: 0.25}).observe(hero)
-setPlayback(paused)
 
 async function move(step) {
   clearTimeout(timer)
