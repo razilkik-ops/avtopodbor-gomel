@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#101011">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=701a859ae270">
-  <script defer src="site.js?v=482eba701453"></script>
+  <link rel="stylesheet" href="site.css?v=910cf2493645">
+  <script defer src="site.js?v=c80b75b2cc6c"></script>
 </head>
 <body id="top">
   <a class="skip" href="#services">Перейти к услугам</a>
@@ -31,15 +31,11 @@
   <div class="wrap header-inner">
     <a class="logo" href="#top" aria-label="AUTO, на главную"><img src="auto.svg" width="187" height="48" alt="AUTO"></a>
     <nav id="navigation" aria-label="Разделы сайта">
-      
         <a href="#services">Услуги</a>
-      
+        <a href="#acceptance">Приёмка авто</a>
         <a href="#import">Авто из-за рубежа</a>
-      
         <a href="#process">Как работаем</a>
-      
         <a href="#faq">Вопросы</a>
-      
       <a href="#contacts">Контакты</a>
     </nav>
     <button class="button primary contact-link" data-request="keys">Оставить заявку <img alt="" src="icons/arrow-up-right.svg"></button>
@@ -181,6 +177,25 @@
     
   </div>
   <p class="price-note">Цены указаны для примера. Точную стоимость согласуем до начала работы.</p>
+</section>
+<section class="wrap acceptance" id="acceptance" aria-labelledby="acceptance-title">
+  <div class="acceptance-art">
+    <img class="acceptance-photo" src="images/acceptance-480.webp" srcset="images/acceptance-360.webp 360w, images/acceptance-480.webp 480w, images/acceptance-648.webp 648w, images/acceptance-800.webp 800w, images/acceptance-960.webp 960w, images/acceptance-1080.webp 1080w, images/acceptance-1296.webp 1296w, images/acceptance-1536.webp 1536w"
+      sizes="(max-width: 760px) 90vw, (max-width: 900px) 92vw, 648px"
+      width="1536" height="1024" loading="lazy" decoding="async" alt="">
+  </div>
+  <div class="acceptance-copy">
+    <h2 id="acceptance-title">Приёмка новых авто</h2>
+    <p>Встретимся с вами в автосалоне и проверим машину до подписания акта приёма-передачи.</p>
+    <ul>
+        <li>Сверим VIN и комплектацию с договором.</li>
+        <li>Измерим толщину краски, осмотрим кузов, стёкла и салон.</li>
+        <li>Проверим электронику и поможем зафиксировать замечания для дилера.</li>
+    </ul>
+    <button class="button primary" type="button" data-request="acceptance" aria-haspopup="dialog">
+      Заказать приёмку <img src="icons/arrow-up-right.svg" alt="">
+    </button>
+  </div>
 </section>
 <section class="wrap block import" id="import">
   <h2 class="title">Авто из-за рубежа</h2>
@@ -400,7 +415,7 @@
     <form method="post" data-demo autocomplete="off">
       <label for="service">Услуга</label>
       <select id="service" name="service" required>
-        <option value="inspection">Разовый осмотр</option><option value="keys">Подбор под ключ</option><option value="expert">Эксперт на день</option>
+        <option value="inspection">Разовый осмотр</option><option value="keys">Подбор под ключ</option><option value="expert">Эксперт на день</option><option value="acceptance">Приёмка новых авто</option>
         <option value="europe">Подбор из Европы</option><option value="china">Подбор из Китая</option><option value="korea">Подбор из Кореи</option>
       </select>
       <div class="contact-fields">

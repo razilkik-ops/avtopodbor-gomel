@@ -140,6 +140,22 @@ const submit = form.querySelector('button')
 const phone = form.elements.phone
 const statusText = form.querySelector('.status')
 const thanks = request.querySelector('.thanks')
+const defaultHint = form.elements.message.placeholder
+const acceptance = document.querySelector('#acceptance')
+
+function updateMessageHint() {
+  form.elements.message.placeholder = form.elements.service.value === acceptance.id
+    ? 'Модель, автосалон и дата выдачи'
+    : defaultHint
+}
+form.elements.service.addEventListener('change', updateMessageHint)
+
+function headerService() {
+  const { top, bottom } = acceptance.getBoundingClientRect()
+  const center = (header.getBoundingClientRect().bottom + window.innerHeight) / 2
+  if (top <= center && center <= bottom) return acceptance.id
+  return hero.querySelector('.primary:not([inert])').dataset.request
+}
 
 document.querySelectorAll('[data-request]').forEach(button => {
   button.addEventListener('click', () => {
@@ -148,10 +164,10 @@ document.querySelectorAll('[data-request]').forEach(button => {
       request.setAttribute('aria-labelledby', 'request-title')
       request.querySelector('.request-body').hidden = false
       thanks.hidden = true
-      const selected = hero.querySelector('.primary:not([inert])')
       form.elements.service.value = button.matches('.contact-link')
-        ? selected.dataset.request || button.dataset.request
+        ? headerService() || button.dataset.request
         : button.dataset.request
+      updateMessageHint()
       statusText.textContent = ''
     }
     request.showModal()
